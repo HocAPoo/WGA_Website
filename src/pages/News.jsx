@@ -1,6 +1,6 @@
-import PageHero from '../components/PageHero'
-import NewsCard from '../components/NewsCard'
-import CommunityBanner from '../components/CommunityBanner'
+import PageHero from '../components/PageHero/PageHero'
+import NewsCard from '../components/NewsCard/NewsCard'
+import CommunityBanner from '../components/CommunityBanner/CommunityBanner'
 import './News.css'
 
 // 12 placeholder cards — replace with real data / a CMS later

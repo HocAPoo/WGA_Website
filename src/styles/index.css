@@ -1,30 +1,6 @@
-:root {
-  --bg: #FFF6E8;
-  --bg-2: #FFEFD2;
-  --ink: #111118;
-  --ink-2: #2A2A36;
-  --muted: #6B6B7A;
-  --accent: #7E22CE;
-  --accent-2: #2E5BFF;
-  --accent-3: #FFD23F;
-  --mint: #00C896;
-  --nav-bg: #1A1A2E;
+@import './global/index.css';
+@import './elements/index.css';
 
-  --display: "Anton SC", "Bowlby One", "Archivo Black", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-
-  --gap: 28px;
-  --pad: 28px;
-  --r: 14px;
-
-  --halftone: radial-gradient(rgba(17,17,24,.28) 1px, transparent 1.4px) 0 0 / 8px 8px;
-  --halftone-light: radial-gradient(rgba(17,17,24,.18) 1px, transparent 1.4px) 0 0 / 10px 10px;
-
-  /* Legacy compat — used by existing HuskyExpo/Team page padding */
-  --section-pad-x: 140px;
-  --section-pad-y: 80px;
-}
 
 @media (max-width: 1200px) {
   :root { --section-pad-x: 80px; --section-pad-y: 64px; }
@@ -63,6 +39,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ── Layout primitives ── */
 .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
 
 /* ── Display type ── */
 .display {

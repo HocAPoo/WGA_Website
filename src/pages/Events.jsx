@@ -1,79 +1,81 @@
-import Carousel from '../components/Carousel'
-import FadeIn from '../components/FadeIn'
+import FadeIn from '../components/FadeIn/FadeIn'
+import Hero from '../components/Hero/Hero.jsx'
 import './Events.css'
+import EventHero from '../components/EventHero/EventHero.jsx'
+import EventTimeline from '../components/EventTimeline/EventTimeline.jsx'
+import Button from '../components/Button/Button.jsx'
 
-const POKESWAP_IMAGES = [
-  './WGA/Pokeswap/pokeswap.png',
-  './WGA/Pokeswap/pokeswap2.png',
-  './WGA/Pokeswap/pokeswap3.png',
-]
+const scrollToCalendar = () => document.getElementById('calendar')?.scrollIntoView({ behavior: 'smooth' })
 
-const GAMING_IMAGES = [
-  './WGA/Gaming_Tournament/image 1.jpg',
-  './WGA/Gaming_Tournament/IMG_1510.JPG',
-  './WGA/Gaming_Tournament/IMG_1524.JPG',
-  './WGA/Gaming_Tournament/IMG_1703.JPG',
-]
-
-const EVENTS = [
+const TIMELINE_EVENTS = [
   {
-    id: 1,
-    tag: 'WEEKLY',
-    tagColor: 'var(--accent-3)',
-    title: 'Pokeswap: TCG Marketplace',
-    subtitle: 'Tuesdays · 7pm · HUB Room 250',
-    description:
-      'Step into the world of trading, collecting, and battling with fellow Pokemon TCG enthusiasts ' +
-      'at Pokeswap. Our Marketplace provides a space to connect with other fans, exchange cards, and ' +
-      'build your ultimate deck. Whether you\'re hunting for rare finds or looking to trade duplicates, ' +
-      'our community makes it easy, fun, and secure to play your way.',
-    images: POKESWAP_IMAGES,
-    imageLeft: true,
+    id: 'pokeswap',
+    title: 'TCG Marketplace 2026',
+    tag: 'Weekly',
+    color: 'var(--accent-3)',
+    game: 'Pokémon TCG',
+    format: 'Drop-in trading',
+    entry: 'Free',
+    room: 'HUB Room 250',
+    time: '12:30 PM-8:00 PM',
+    date: '2026-11-14', // TODO: set the next real date, e.g. '2026-10-07'
+    description: "Gamers, collectors, and curious newcomers, this one's for you! Join the UW gaming community in our bigger-than-ever space to browse cards, dice, minis, retro finds, and more. Bring your friends and your wishlist! Got something to sell? More space means more crowds and more visibility for vendors. Tables are limited, so fill out our Vendor Interest Form to claim yours.",
+    image: './WGA/Pokeswap/pokeswap3.png',
+    imageAspect: '3 / 4',
   },
   {
-    id: 2,
-    tag: 'MONTHLY',
-    tagColor: 'var(--accent)',
-    title: 'Gaming Tournaments',
-    subtitle: 'Last Saturday of the month',
-    description:
-      'Catch the action in thrilling tournaments and be the first to try exciting new games. ' +
-      'Whether you\'re watching the competition or discovering your next favorite game, ' +
-      'there\'s something for every gamer! Open brackets across SF6, Smash Ultimate, and Valorant.',
-    images: GAMING_IMAGES,
-    imageLeft: false,
+    id: 'tournaments',
+    title: 'TCG Marketplace 2027',
+    tag: 'Monthly',
+    color: 'var(--accent)',
+    game: 'SF6 · Smash Ultimate · Valorant',
+    format: 'Open bracket',
+    entry: 'Free',
+    room: 'See calendar',
+    time: '6 PM',
+    date: null, // TODO: set the next real date, e.g. '2026-10-25'
+    description: 'Catch the action in thrilling tournaments and be the first to try exciting new games. Open brackets across SF6, Smash Ultimate, and Valorant.',
+    image: './WGA/Gaming_Tournament/image 1.jpg',
+    imageAspect: '3 / 2',
   },
   {
-    id: 3,
-    tag: 'QUARTERLY',
-    tagColor: 'var(--accent-2)',
+    id: 'panels',
     title: 'Guest Panels',
-    subtitle: 'Check the calendar for dates',
-    description:
-      'HuskyX loves to bring out influential talent within the gaming sphere. Our guest panels ' +
-      'feature industry experts, creators, and innovators sharing their stories and insights. ' +
-      'Don\'t miss the chance to connect with your favorites during exclusive meet-and-greets.',
+    tag: 'Quarterly',
+    color: 'var(--accent-2)',
+    game: 'Industry guests',
+    format: 'Panel + Q&A',
+    entry: 'Free',
+    room: 'See calendar',
+    time: 'TBA',
+    date: null, // TODO: set the next real date
+    description: "HuskyX loves to bring out influential talent within the gaming sphere — industry experts, creators, and innovators sharing their stories and insights, plus exclusive meet-and-greets.",
     image: './WGA/HuskyExpo/Guest Panels/image 1.jpg',
-    imageLeft: true,
+    imageAspect: '3 / 2',
   },
 ]
 
 export default function Events() {
+  const dated = TIMELINE_EVENTS
+    .filter(ev => ev.date)
+    .map(ev => ({ ...ev, date: new Date(`${ev.date}T00:00:00`) }))
+    .sort((a, b) => a.date - b.date)
+  const undated = TIMELINE_EVENTS.filter(ev => !ev.date)
+  const ordered = [...dated, ...undated]
+  const nextEvent = dated[0]
+
   return (
     <div className="events-page">
 
       {/* ── Hero ── */}
-      <section className="events-page-hero">
-        <div className="wrap">
-          <div className="events-page-hero__inner">
-            <div className="eyebrow" style={{ color: 'var(--bg)' }}>What we do</div>
-            <h1 className="events-page-hero__title">
-              EVENTS<br />
-              <span style={{ color: 'var(--accent-3)' }}>CALENDAR.</span>
-            </h1>
-          </div>
-        </div>
-      </section>
+      <Hero
+        images={[
+          './WGA/HuskyExpo/GamingTournaments/image 3.jpg',
+          './WGA/HuskyExpo/Cosplay Contest/image 1.jpg',
+          './WGA/HuskyExpo/Artist Alley/image 2.jpg',
+        ]}
+        title={<>Upcoming <span style={{ color: 'var(--accent-3)' }}>Events</span></>}
+      />
 
       {/* ── Marquee ── */}
       <div className="marquee" aria-hidden="true">
@@ -87,13 +89,35 @@ export default function Events() {
         </div>
       </div>
 
+      {/* ── Event timeline ── */}
+      <section className="section events-timeline-section">
+        <div className="wrap">
+          <h3 className="timeline-rail__heading">Coming up next</h3>
+          {/* <FadeIn as="div" className="section-head">
+            <div>
+              <div className="eyebrow">What's next</div>
+              <h2 className="section-title">Our Next Event</h2>
+            </div>
+          </FadeIn> */}
+
+          {nextEvent && <EventHero event={nextEvent} onLearnMore={scrollToCalendar} />}
+        </div>
+      </section>
+
+      
+      {/*Commented for later work*/}
+      {/* <section className='section'>
+        <div className="wrap">
+          <EventTimeline events={ordered} nextEvent={nextEvent} onLearnMore={scrollToCalendar} />
+        </div>
+      </section> */}
+
       {/* ── Google Calendar ── */}
-      <section className="events-calendar">
+      <section className="events-calendar" id="calendar">
         <div className="wrap">
           <FadeIn as="div" className="section-head">
             <div>
-              <div className="eyebrow">Upcoming</div>
-              <h2 className="section-title">CALENDAR.</h2>
+              <h2 className="section-title">Sync your calendar</h2>
             </div>
           </FadeIn>
           <FadeIn as="div" className="events-calendar__frame-wrap">
@@ -107,29 +131,6 @@ export default function Events() {
           </FadeIn>
         </div>
       </section>
-
-      {/* ── Event feature rows ── */}
-      <div className="events-content">
-        {EVENTS.map(ev => (
-          <FadeIn
-            as="section"
-            key={ev.id}
-            className={`ev-feature${ev.imageLeft ? '' : ' ev-feature--flip'}`}
-          >
-            <div className="ev-feature__inner">
-              <div className="ev-feature__media">
-                {ev.images
-                  ? <Carousel images={ev.images} />
-                  : <img src={ev.image} alt={ev.title} />}
-              </div>
-              <div className="ev-feature__text">
-                <h2>{ev.title}</h2>
-                <p>{ev.description}</p>
-              </div>
-            </div>
-          </FadeIn>
-        ))}
-      </div>
 
     </div>
   )

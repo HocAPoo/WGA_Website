@@ -10,7 +10,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255,210,63,.10) 1.5px, transparent 2px);
+  background-image: radial-gradient(rgba(var(--accent-3-rgb),.10) 1.5px, transparent 2px);
   background-size: 22px 22px;
   pointer-events: none;
 }
@@ -58,7 +58,7 @@
 }
 .join-tier-card.featured:hover {
   transform: translateY(-8px) translate(-3px, -3px);
-  box-shadow: 14px 14px 0 rgba(17,17,24,.4);
+  box-shadow: 14px 14px 0 rgba(var(--ink-rgb),.4);
 }
 .join-tier-card__badge {
   align-self: flex-start;

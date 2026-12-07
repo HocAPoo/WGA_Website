@@ -1,0 +1,89 @@
+:root {
+    /* main-hero-sub-header */
+    --font-family--main-hero-sub-header: var(--lato);
+    --font-size--main-hero-sub-header: var(--font-size--032);
+    --line-height--main-hero-sub-header: var(--line-height--default);
+
+
+    /*sub-header*/
+    --font-family--sub-header: var(--display);
+    --font-size--sub-header: var(--font-size--024);
+    --line-height--sub-header: var(--line-height--default);
+
+    /*header-desc*/
+    --font-family--header-desc: var(--body);
+    --font-size--header-desc: var(--font-size--018);
+    --line-height--header-desc: var(--line-height--relaxed);
+
+    /*body*/
+    --font-family--body: var(--body);
+    --font-size--body: var(--font-size--016);
+    --line-height--body: var(--line-height--relaxed);
+
+
+}
+
+p.desc {
+    font-family: var(--mono);
+    max-width: 520px;
+    margin: 0px auto;
+    color: white;
+    font-size: 15px;
+}
+
+p.eyebrow { 
+    font-family: var(--mono);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+p.dark {
+    color: #000000;
+}
+
+p.grey {
+    color: rgb(216, 212, 203);
+}
+
+p.light {
+    color: #ffffff;
+}
+
+:where(p) {
+    margin: 0;
+}
+
+p.main-hero-sub-header {
+    font-family: var(--font-family--main-hero-sub-header);
+    font-size: var(--font-size--main-hero-sub-header);
+    line-height: var(--line-height--main-hero-sub-header);
+
+
+}
+
+p.sub-header {
+    font-family: var(--font-family--sub-header);
+    font-size: var(--font-size--sub-header);
+    line-height: var(--line-height--sub-header);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+p.header-desc {
+    font-family: var(--font-family--header-desc);
+    font-size: var(--font-size--header-desc);
+    max-width: 560px;
+    line-height: var(--line-height--header-desc);
+    margin-bottom: 16px;
+}
+
+p.body {
+    font-family: var(--font-family--body);
+    font-size: var(--font-size--body);
+    line-height: var(--line-height--body);
+}

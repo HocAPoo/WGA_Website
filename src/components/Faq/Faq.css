@@ -1,0 +1,103 @@
+.faq-section { background: #c3c1f7; }
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 40px;
+}
+
+.faq-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-intro__title {
+  font-family: var(--display);
+  font-size: 44px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+.faq-intro__text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.header-desc a { color: var(--accent); text-decoration: underline; }
+.header-desc a:hover { color: var(--accent-2); }
+
+.faq-list {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-top: 2px solid var(--ink);
+}
+.faq-item:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.faq-q {
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.faq-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-family: var(--mono);
+  background: #f0f8ff;
+  color: var(--ink);
+}
+.faq-trigger[aria-expanded="true"] .faq-icon {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.faq-panel p {
+  margin: 0;
+  padding: 0 48px 24px 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-panel { animation: faq-panel-in .2s ease; }
+}
+@keyframes faq-panel-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .faq-q { font-size: 22px; }
+  .faq-panel p { padding-right: 0; }
+}

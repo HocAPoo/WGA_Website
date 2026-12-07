@@ -1,8 +1,11 @@
 import { useEffect } from 'react'
+import Lenis from 'lenis'
 import { HashRouter, Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import ScrollToTop from './components/ScrollToTop'
+import { setLenis } from './lib/lenis'
+import Navbar from './components/Navbar/Navbar'
+import Footer from './components/Footer/Footer'
+import ScrollToTop from './components/ScrollToTop/ScrollToTop'
+import ScrollReveal from './components/ScrollReveal/ScrollReveal'
 import Home from './pages/Home'
 import HuskyExpo from './pages/HuskyExpo'
 import News from './pages/News'
@@ -12,6 +15,7 @@ import Gallery from './pages/Gallery'
 import Join from './pages/Join'
 import Labs from './pages/Labs'
 import Sponsors from './pages/Sponsors'
+import TCGMarketplace2026 from './pages/EventPages/TCGMarketPlace2026'
 import './App.css'
 
 export default function App() {
@@ -23,10 +27,36 @@ export default function App() {
     return () => clearTimeout(tid)
   }, [])
 
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    })
+    setLenis(lenis)
+
+    let frameId
+    function raf(time) {
+      lenis.raf(time)
+      frameId = requestAnimationFrame(raf)
+    }
+    frameId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(frameId)
+      lenis.destroy()
+      setLenis(null)
+    }
+  }, [])
+
   return (
     <HashRouter>
       <div className="app-layout">
         <ScrollToTop />
+        <ScrollReveal />
         <Navbar />
         <main className="app-main">
           <Routes>
@@ -39,6 +69,7 @@ export default function App() {
             <Route path="/join" element={<Join />} />
             <Route path="/labs" element={<Labs />} />
             <Route path="/sponsors" element={<Sponsors />} />
+            <Route path='/events/tcg-marketplace-2026' element={<TCGMarketplace2026/>}/>
           </Routes>
         </main>
         <Footer />

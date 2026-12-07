@@ -9,7 +9,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255,210,63,.10) 1.5px, transparent 2px);
+  background-image: radial-gradient(rgba(var(--accent-3-rgb),.10) 1.5px, transparent 2px);
   background-size: 22px 22px;
   pointer-events: none;
 }
@@ -52,9 +52,9 @@
 .sponsors-hero-art { position: relative; }
 .sponsors-hero-photo {
   transform: rotate(-2deg);
-  border: 8px solid rgba(255,246,232,.92);
+  border: 8px solid rgba(var(--bg-rgb),.92);
   border-radius: 4px;
-  box-shadow: 14px 14px 0 rgba(126,34,206,.85);
+  box-shadow: 14px 14px 0 rgba(var(--accent-rgb),.85);
   overflow: hidden;
   aspect-ratio: 3 / 2;
 }

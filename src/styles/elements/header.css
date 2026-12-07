@@ -1,0 +1,89 @@
+:root {
+    /* main hero header */
+    --font-family--main-hero-header: var(--lato);
+    --font-size--main-hero-header: clamp(26px, 9vw, 120px);
+    --line-height--main-hero-header: var(--line-height--snug);
+
+    /* hero header */
+    --font-family--hero-header: var(--display);
+    --font-size--hero-header: clamp(72px, 12vw, var(--font-size--128));
+
+    /* event hero header */
+    --font-family--event-hero-header: var(--display);
+    --font-size--event-hero-header: clamp(72px, 12vw, var(--font-size--088));
+    --line-height--event-hero-header: var(--line-height--snug);
+
+    /* section header */
+    --font-family--section-header: var(--display);
+    --font-size--section-header: clamp(72px, 12vw, var(--font-size--088));
+    --line-height--section-header: var(--line-height--snug);
+
+    /* card header */
+    --font-family--card-header: var(--display);
+    --font-size--card-header: var(--font-size--032);
+
+
+
+}
+
+span.dark-mode-purple {
+    color: #b55fff;
+}
+
+:where(h1) {
+    margin: 0;
+}
+
+:where(h1.hero-header) {
+    font-family: var(--font-family--hero-header);
+    font-size: var(--font-size--hero-header);
+    text-transform: uppercase;
+}
+
+h1.main-hero-header {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: nowrap;
+    gap: 0.22em;
+    font-family: var(--font-family--main-hero-header);
+    font-size: var(--font-size--main-hero-header);
+    font-weight: 900;
+    line-height: var(--line-height--main-hero-header);
+    color: white;
+    white-space: nowrap;
+}
+
+h1.main-hero-header > span {
+    color: #b55fff;
+}
+
+h1.event-hero-header {
+    font-family: var(--font-family--event-hero-header);
+    font-size: var(--font-size--event-hero-header);
+    line-height: var(--line-height--event-hero-header);
+    overflow-wrap: break-word;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+h2.section-header {
+    font-family: var(--font-family--section-header);
+    font-size: var(--font-size--section-header);
+    line-height: var(--line-height--section-header);
+    overflow-wrap: break-word;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+h3.card-header {
+    font-family: var(--font-family--card-header);
+    font-size: var(--font-size--card-header);
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin: 0 0 10px;
+}
+
+:where(h1.light, h2.light) {
+    color: #FFFFFF;
+}

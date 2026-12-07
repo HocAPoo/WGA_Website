@@ -1,0 +1,128 @@
+.timeline-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border: 1.5px solid rgba(var(--bg-rgb),.55);
+}
+.timeline-pill--fill { border-color: transparent; color: var(--ink); font-weight: 700; }
+
+.timeline-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.timeline-rail__heading {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.timeline-rail__list { display: flex; flex-direction: column; }
+
+.timeline-row {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 44px 24px minmax(0, 1fr);
+  width: 100%;
+  padding-right: 12px;
+  border-radius: 10px;
+  transition: background .15s ease;
+}
+.timeline-row:hover { background: var(--bg-2); }
+.timeline-row--active { background: var(--bg-2); }
+
+.timeline-row__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  text-align: center;
+}
+.timeline-row__weekday { font-size: 10px; letter-spacing: .08em; color: var(--muted); }
+.timeline-row__day { font-family: var(--display); font-size: 24px; line-height: 1; }
+.timeline-row__tba { font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+
+.timeline-row__rail { position: relative; display: flex; justify-content: center; }
+.timeline-row__rail::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 2px;
+  background: rgba(var(--ink-rgb),.12);
+  transform: translateX(-50%);
+}
+.timeline-row__node {
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  width: 12px; height: 12px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  border: 2px solid var(--row-c, var(--ink));
+  background: var(--bg);
+}
+.timeline-row--active .timeline-row__node {
+  background: var(--row-c, var(--ink));
+  box-shadow: 0 0 0 4px var(--bg-2), 0 0 12px var(--row-c, var(--ink));
+}
+
+.timeline-row__text { padding: 14px 0 14px 10px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.timeline-row__meta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--row-c, var(--ink)); }
+.timeline-row__title { font-family: var(--display); font-size: 19px; line-height: 1.1; text-transform: uppercase; color: var(--ink); }
+.timeline-row__sub { font-size: 13px; color: var(--muted); }
+
+.timeline-detail {
+  position: sticky;
+  top: 88px;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-top: 6px solid var(--detail-c, var(--accent));
+  border-radius: var(--r);
+  padding: 28px;
+  box-shadow: 6px 6px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.timeline-detail__tags { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+.timeline-detail__when { color: var(--muted); }
+.timeline-detail__title {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: .95;
+  text-transform: uppercase;
+  margin: 0;
+}
+.timeline-detail__desc { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+
+.timeline-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--bg-2);
+  border: 1.5px solid var(--bg-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.timeline-fact { background: #ffffff; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.timeline-fact__label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.timeline-fact__value { font-size: 14px; font-weight: 600; color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .timeline-layout { grid-template-columns: 1fr; }
+  .timeline-detail { position: static; }
+}
+@media (max-width: 600px) {
+  .timeline-facts { grid-template-columns: repeat(2, 1fr); }
+}

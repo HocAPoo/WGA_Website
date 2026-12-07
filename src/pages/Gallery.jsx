@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import FadeIn from '../components/FadeIn'
+import FadeIn from '../components/FadeIn/FadeIn'
 import './Gallery.css'
 
 const GALLERY_YEARS = [
@@ -74,9 +74,8 @@ export default function Gallery() {
       {/* ── Hero ── */}
       <section className="gallery-hero">
         <div className="wrap">
-          <div className="eyebrow">Event Photography</div>
           <h1 className="gallery-hero__title">
-            THE <span style={{ color: 'var(--accent)' }}>GALLERY.</span>
+            THE <span style={{ color: 'var(--accent)' }}>GALLERY</span>
           </h1>
           <p style={{ fontSize: 17, maxWidth: 520, color: '#ffffff', marginTop: 16, lineHeight: 1.65 }}>
             Moments from every HuskyX and WGA event. Browse by year and category.

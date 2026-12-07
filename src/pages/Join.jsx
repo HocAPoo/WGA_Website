@@ -1,4 +1,4 @@
-import FadeIn from '../components/FadeIn'
+import FadeIn from '../components/FadeIn/FadeIn'
 import './Join.css'
 
 const TIERS = [

@@ -10,7 +10,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255,210,63,.10) 1.5px, transparent 2px);
+  background-image: radial-gradient(rgba(var(--accent-3-rgb),.10) 1.5px, transparent 2px);
   background-size: 22px 22px;
   pointer-events: none;
 }
@@ -207,7 +207,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255,210,63,.12) 1.5px, transparent 2px);
+  background-image: radial-gradient(rgba(var(--accent-3-rgb),.12) 1.5px, transparent 2px);
   background-size: 22px 22px;
   pointer-events: none;
 }

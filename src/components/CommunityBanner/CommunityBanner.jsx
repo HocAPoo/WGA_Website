@@ -1,7 +1,7 @@
 import './CommunityBanner.css'
 
 const SOCIALS = [
-  { href: 'https://discord.gg/jkfpCJXW4V',   img: './WGA/base/Discord.png',   alt: 'Discord'   },
+  { href: 'https://discord.gg/w2vCxXRYs',   img: './WGA/base/Discord.png',   alt: 'Discord'   },
   { href: 'https://x.com/wga_uw',             img: './WGA/base/X.png',         alt: 'X/Twitter' },
   { href: 'https://www.instagram.com/wgauw/', img: './WGA/base/instagram.png', alt: 'Instagram' },
   { href: 'mailto:wgauw@uw.edu',              img: './WGA/base/mail.png',      alt: 'Email'     },

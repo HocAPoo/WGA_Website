@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import Carousel from '../components/Carousel'
-import FadeIn from '../components/FadeIn'
+import Carousel from '../components/Carousel/Carousel'
+import FadeIn from '../components/FadeIn/FadeIn'
 import './HuskyExpo.css'
 
 const BASE = import.meta.env.BASE_URL

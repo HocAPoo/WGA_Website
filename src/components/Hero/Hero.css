@@ -1,0 +1,48 @@
+.collage-hero {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 60px 0 48px;
+  position: relative;
+  overflow: hidden;
+}
+.collage-hero__collage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.collage-hero__collage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.collage-hero__collage img:nth-child(1) {
+  clip-path: polygon(0% 0%, 33.33% 0%, 25.33% 100%, 0% 100%);
+}
+.collage-hero__collage img:nth-child(2) {
+  clip-path: polygon(33.33% 0%, 66.67% 0%, 58.67% 100%, 25.33% 100%);
+}
+.collage-hero__collage img:nth-child(3) {
+  clip-path: polygon(66.67% 0%, 100% 0%, 100% 100%, 58.67% 100%);
+}
+.collage-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(var(--ink-rgb), .90);
+}
+.collage-hero__inner {
+  position: relative;
+  z-index: 3;
+}
+/* .hero-header {
+  font-family: var(--display);
+  font-size: clamp(36px, 14vw, 200px);
+  line-height: .96;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  margin: 8px 0 0;
+} */

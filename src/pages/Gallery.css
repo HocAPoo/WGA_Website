@@ -10,7 +10,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255,210,63,.10) 1.5px, transparent 2px);
+  background-image: radial-gradient(rgba(var(--accent-3-rgb),.10) 1.5px, transparent 2px);
   background-size: 22px 22px;
   pointer-events: none;
 }
@@ -84,7 +84,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(17,17,24,.05) 1.5px, transparent 2px);
+  background-image: radial-gradient(rgba(var(--ink-rgb),.05) 1.5px, transparent 2px);
   background-size: 22px 22px;
   pointer-events: none;
 }
@@ -190,7 +190,7 @@
   position: absolute;
   bottom: 8px;
   left: 8px;
-  background: rgba(17,17,24,.8);
+  background: rgba(var(--ink-rgb),.8);
   color: #fff;
   font-size: 10px;
   letter-spacing: .12em;
@@ -219,7 +219,7 @@
 .gallery-lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(17,17,24,.92);
+  background: rgba(var(--ink-rgb),.92);
   z-index: 9999;
   display: flex;
   align-items: center;

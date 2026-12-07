@@ -12,8 +12,12 @@
     "postdeploy": "node -e \"require('fs').rmSync('dist/.git', {recursive: true, force: true})\""
   },
   "dependencies": {
+    "@fluentui/react-icons": "^2.0.347",
+    "leaflet": "^1.9.4",
+    "lenis": "^1.3.30",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {

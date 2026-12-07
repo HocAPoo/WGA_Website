@@ -1,0 +1,91 @@
+
+:root {
+    /* Colors */
+    --bg: #FFF6E8;
+    --bg-2: #FFEFD2;
+    --ink: #111118;
+    --ink-2: #2A2A36;
+    --muted: #6B6B7A;
+    --accent: #7E22CE;
+    --accent-2: #2E5BFF;
+    --accent-3: #FFD23F;
+    --mint: #00C896;
+    --nav-bg: #1A1A2E;
+
+    /* RGB components — for rgba() where a token needs a custom alpha */
+    --bg-rgb: 255, 246, 232;
+    --ink-rgb: 17, 17, 24;
+    --accent-rgb: 126, 34, 206;
+    --accent-3-rgb: 255, 210, 63;
+
+    /* Fonts */
+    --display: "Anton SC", "Bowlby One", "Archivo Black", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    --play: "Play", sans-serif;
+    --lato: "lato", sans-serif;
+
+    /* Font Size */
+    --font-size--012: 0.75rem;
+    --font-size--014: 0.875rem;
+    --font-size--016: 1rem;
+    --font-size--018: 1.125rem;
+    --font-size--020: 1.25rem;
+    --font-size--024: 1.5rem;
+    --font-size--032: 2rem;
+    --font-size--040: 2.5rem;
+    --font-size--048: 3rem;
+    --font-size--056: 3.5rem;
+    --font-size--064: 4rem;
+    --font-size--072: 4.5rem;
+    --font-size--080: 5rem;
+    --font-size--088: 5.5rem;
+    --font-size--096: 6rem;
+    --font-size--104: 6.5rem;
+    --font-size--112: 7rem;
+    --font-size--120: 7.5rem;
+    --font-size--128: 8rem;
+
+
+    /* Font Weight */
+    --font-weight--light: 300;
+    --font-weight--regular: 400;
+    --font-weight--medium: 500;
+    --font-weight--semibold: 600;
+    --font-weight--bold: 700;
+    --font-weight--black: 900;
+
+    /* Line Height */
+    --line-height--tight: 1.1;
+    --line-height--snug: 1.18;
+    --line-height--default: 1.45;
+    --line-height--relaxed: 1.625;
+    --line-height--loose: 1.75;
+
+    /* Spacing */
+    --spacing--004: 0.25rem;
+    --spacing--008: 0.5rem;
+    --spacing--012: 0.75rem;
+    --spacing--016: 1rem;
+    --spacing--018: 1.125rem;
+    --spacing--024: 1.5rem;
+    --spacing--032: 2rem;
+    --spacing--040: 2.5rem;
+    --spacing--048: 3rem;
+    --spacing--056: 3.5rem;
+    --spacing--064: 4rem;
+    --spacing--080: 5rem;
+    --spacing--096: 6rem;
+    --spacing--128: 8rem;
+
+    --gap: 28px;
+    --pad: 28px;
+    --r: 14px;
+
+    --halftone: radial-gradient(rgba(var(--ink-rgb),.28) 1px, transparent 1.4px) 0 0 / 8px 8px;
+    --halftone-light: radial-gradient(rgba(var(--ink-rgb),.18) 1px, transparent 1.4px) 0 0 / 10px 10px;
+
+    /* Legacy compat — used by existing HuskyExpo/Team page padding */
+    --section-pad-x: 140px;
+    --section-pad-y: 80px;
+}

@@ -1,4 +1,4 @@
-import FadeIn from '../components/FadeIn'
+import FadeIn from '../components/FadeIn/FadeIn'
 import './Sponsors.css'
 
 const CONTACT_EMAIL = 'wgauw@uw.edu'
@@ -269,7 +269,7 @@ export default function Sponsors() {
             </p>
             {/* <div className="sponsors-cta-links mono">
               <a href="https://instagram.com/wgauw" target="_blank" rel="noopener noreferrer">instagram.com/wgauw</a>
-              <a href="https://discord.gg/jkfpCJXW4V" target="_blank" rel="noopener noreferrer">discord.gg/jkfpCJXW4V</a>
+              <a href="https://discord.gg/w2vCxXRYs" target="_blank" rel="noopener noreferrer">discord.gg/w2vCxXRYs</a>
             </div> */}
           </FadeIn>
 
