@@ -173,7 +173,7 @@ export default function Home() {
                 <div className="home-hx-collage__main">
                   <video
                     ref={trailerRef}
-                    src={trailerShouldLoad ? `${BASE}WGA/HuskyExpo/Videos/HuskyX-Trailer.mp4` : undefined}
+                    src={trailerShouldLoad ? `${BASE}WGA/HuskyExpo/Videos/huskyx-trailer.webm` : undefined}
                     onClick={handleTrailerClick}
                     muted
                     loop
