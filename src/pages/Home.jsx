@@ -96,7 +96,7 @@ export default function Home() {
     <div className="home">
 
       {/* ── Hero ── */}
-      <section className="home-hero" style={{ backgroundImage: `url('${BASE}WGA/HuskyExpo/About/huskyx-hero.JPG')` }}>
+      <section className="home-hero" style={{ backgroundImage: `url('${BASE}WGA/HuskyExpo/About/huskyx-hero.webp')` }}>
         <div className="wrap">
           <div className="home-hero__content">
             <img className='main-hero-logo' src='./WGA/base/Logo.png'></img>
